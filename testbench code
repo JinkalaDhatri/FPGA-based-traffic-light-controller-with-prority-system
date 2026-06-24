@@ -1,0 +1,49 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity traffic_light_tb is
+end traffic_light_tb;
+
+architecture behavior of traffic_light_tb is
+
+    signal clk        : std_logic := '0';
+    signal reset      : std_logic := '1';
+    signal emergency  : std_logic := '0';
+
+    signal red_led    : std_logic;
+    signal yellow_led : std_logic;
+    signal green_led  : std_logic;
+
+begin
+
+    uut : entity work.traffic_light
+    port map (
+        clk        => clk,
+        reset      => reset,
+        emergency  => emergency,
+        red_led    => red_led,
+        yellow_led => yellow_led,
+        green_led  => green_led
+    );
+
+    clk <= not clk after 10 ns;
+
+    process
+    begin
+
+        wait for 20 ns;
+        reset <= '0';
+
+        wait for 200 ns;
+        emergency <= '1';
+
+        wait for 100 ns;
+        emergency <= '0';
+
+        wait for 200 ns;
+
+        wait;
+
+    end process;
+
+end behavior;
